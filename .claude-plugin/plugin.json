@@ -1,0 +1,10 @@
+{
+  "name": "consulting-agent-army",
+  "version": "1.0.0",
+  "description": "Five Claude Code agents that run a strategy consulting engagement: researcher, partner-level consultant (first principles, issue trees, profitability, growth, innovation), finance expert (EBITDA, CM1/CM2/CM3, unit economics, bridges), deck builder (real PowerPoint with action titles) and partner review, orchestrated by /consult with client gates.",
+  "author": { "name": "Tushar Prasad", "url": "https://github.com/tusshaarpd" },
+  "homepage": "https://github.com/tusshaarpd/consulting-agent-army",
+  "repository": "https://github.com/tusshaarpd/consulting-agent-army",
+  "license": "MIT",
+  "keywords": ["consulting", "strategy", "agents", "claude-code", "finance", "profitability", "powerpoint", "first-principles"]
+}

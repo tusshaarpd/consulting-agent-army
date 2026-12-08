@@ -1,0 +1,11 @@
+{
+  "name": "consulting-agent-army",
+  "owner": { "name": "Tushar Prasad", "url": "https://github.com/tusshaarpd" },
+  "plugins": [
+    {
+      "name": "consulting-agent-army",
+      "source": "./",
+      "description": "Researcher, consultant, finance expert, deck builder and partner review agents plus the /consult orchestrator."
+    }
+  ]
+}
