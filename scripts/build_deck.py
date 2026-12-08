@@ -336,6 +336,8 @@ def s_chart(prs, spec, meta, page):
     gf = s.shapes.add_chart(CHART_TYPES[kind], *emu(LM, TOP + Inches(0.3), cw, BOTTOM - TOP - Inches(0.35)), cd)
     ch = gf.chart
     plot = style_chart(ch, len(spec["series"]) > 1, spec.get("number_format", "#,##0"))
+    if kind in ("bar", "stacked_bar"):
+        ch.category_axis.reverse_order = True  # first category on top, as people read
     if kind in ("column", "bar", "stacked", "stacked_bar", "stacked100"):
         plot.gap_width = 60
         if kind.startswith("stacked"):
@@ -349,6 +351,8 @@ def s_chart(prs, spec, meta, page):
             ser.format.line.color.rgb = color
             ser.format.line.width = Pt(2.5)
             ser.smooth = False
+        if spec["series"][i].get("labels") is False:  # e.g. a flat target or buffer line
+            ser.data_labels.show_value = False
         else:
             ser.format.fill.solid()
             ser.format.fill.fore_color.rgb = color
@@ -413,7 +417,8 @@ def s_waterfall(prs, spec, meta, page):
     plot.has_data_labels = False
     plot.gap_width, plot.overlap = 50, 100
     ch.category_axis.tick_label_position = XL_TICK_LABEL_POSITION.LOW
-    palette = {"up": GREEN, "down": RED, "tot": NAVY}
+    good_down = spec.get("good_direction") == "down"  # e.g. cost, FTE or days going down is good
+    palette = {"up": RED if good_down else GREEN, "down": GREEN if good_down else RED, "tot": NAVY}
     for n, ser in zip(names, plot.series):
         if n.startswith("base"):
             ser.format.fill.background()
@@ -442,7 +447,7 @@ def s_table(prs, spec, meta, page):
     has_panel = bool(spec.get("takeaways"))
     tw = Inches(8.4) if has_panel else CW
     unit_label(s, spec, LM, TOP, tw)
-    row_h = Inches(0.42)
+    row_h = Inches(0.55) if len(rows) <= 6 else Inches(0.42) if len(rows) <= 9 else Inches(0.34)
     tbl = s.shapes.add_table(len(rows) + 1, len(head), *emu(LM, TOP + Inches(0.35), tw,
                              row_h * (len(rows) + 1))).table
     widths = spec.get("col_widths")
@@ -451,6 +456,7 @@ def s_table(prs, spec, meta, page):
         for i, wv in enumerate(widths):
             tbl.columns[i].width = int(round(tw * wv / tot))
     hl = set(spec.get("highlight_rows", []))
+    left = set(spec.get("left_cols", [])) | {0}
     for r in range(len(rows) + 1):
         tbl.rows[r].height = row_h
         for c in range(len(head)):
@@ -468,7 +474,7 @@ def s_table(prs, spec, meta, page):
             tf = cell.text_frame
             tf.word_wrap = True
             p = tf.paragraphs[0]
-            p.alignment = PP_ALIGN.LEFT if c == 0 else PP_ALIGN.CENTER
+            p.alignment = PP_ALIGN.LEFT if c in left else PP_ALIGN.CENTER
             add_runs(p, val, 12 if r else 12, WHITE if r == 0 else DARK, bold=(r == 0 or (r - 1) in hl))
     if has_panel:
         takeaway_panel(s, LM + Inches(8.7), TOP + Inches(0.1), CW - Inches(8.7), BOTTOM - TOP - Inches(0.1),
