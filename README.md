@@ -125,9 +125,15 @@ docs/preview/      slide images
 
 `python scripts/validate.py` checks every agent's frontmatter and required content, that `/consult` calls all five agents and has both gates, that the references and manifests exist and parse, and that the deck builder builds the sample deck with a clean lint and no values PowerPoint would reject. The sample deck was also opened and rendered in Microsoft PowerPoint to check every slide by eye.
 
-## Related
+## The agent armies
 
-- [SDLC Agent Army](https://github.com/tusshaarpd/sdlc-agent-army): the same pattern for software delivery (PM, architect, data engineer, project manager, developer, QA, DevOps, security).
+| Army | For |
+|---|---|
+| **Consulting** (this repo) | Strategy problems: research, first-principles diagnosis, recommendation and deck |
+| [Finance](https://github.com/tusshaarpd/finance-agent-army) | CFO office: close, forecast, cash, cost, capital, board pack |
+| [Process Re-engineering](https://github.com/tusshaarpd/process-reengineering-army) | Redesign and automate end-to-end processes |
+| [Audit](https://github.com/tusshaarpd/audit-agent-army) | Risk-based internal audit, controls testing, analytics, ITGC, fraud |
+| [SDLC](https://github.com/tusshaarpd/sdlc-agent-army) | Build software: PM, architect, data engineer, developer, QA, DevOps, security |
 
 ## Author
 
